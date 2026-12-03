@@ -1,0 +1,2380 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11100f">
+    <meta name="description" content="Un voyage immersif, des souvenirs et des surprises pour célébrer les 18 ans de Touré Ariane Marie Line.">
+    <title>Joyeux 18e anniversaire, Ariane ✨</title>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Joyeux 18e anniversaire, Ariane ✨">
+    <meta property="og:description" content="Un voyage immersif, des souvenirs et des surprises pour célébrer Ariane.">
+    <meta property="og:image" content="poster-hero.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Joyeux 18e anniversaire, Ariane ✨">
+    <meta name="twitter:description" content="Un voyage immersif, des souvenirs et des surprises pour célébrer Ariane.">
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f7f1e9;
+        --muted: #c5bdb4;
+        --gold: #e8c28c;
+        --rose: #d78c86;
+        --night: #11100f;
+        --wine: #271a1c;
+      }
+
+      * { box-sizing: border-box; }
+
+      [hidden] { display: none !important; }
+
+      html { overflow-x: clip; scroll-behavior: smooth; }
+
+      body {
+        position: relative;
+        overflow-x: hidden;
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 9% 35%, rgb(101 53 53 / 13%), transparent 29%),
+          radial-gradient(ellipse at 94% 67%, rgb(122 87 54 / 10%), transparent 32%),
+          var(--night);
+        color: var(--ink);
+        font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      button, a { color: inherit; font: inherit; }
+      button { cursor: pointer; }
+
+      .reading-progress {
+        position: fixed;
+        z-index: 20;
+        inset: 0 0 auto;
+        height: 2px;
+        background: rgb(255 255 255 / 8%);
+      }
+
+      .reading-progress span {
+        display: block;
+        width: 100%;
+        height: 100%;
+        transform: scaleX(0);
+        transform-origin: left;
+        background: linear-gradient(90deg, var(--rose), var(--gold));
+      }
+
+      #confetti {
+        position: fixed;
+        z-index: 30;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .arrival-lights {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .arrival-light {
+        position: absolute;
+        width: var(--light-size);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #ffe5ad;
+        box-shadow: 0 0 9px 3px rgb(255 213 143 / 74%), 0 0 30px 8px rgb(232 194 140 / 38%);
+        opacity: 0;
+        animation: light-arrival var(--light-duration) var(--light-delay) ease-in-out infinite;
+      }
+
+      @keyframes light-arrival {
+        0%, 100% { opacity: 0; transform: translate3d(0, 24px, 0) scale(.25); }
+        45%, 70% { opacity: .9; transform: translate3d(var(--light-drift), -20px, 0) scale(1); }
+      }
+
+      .hero {
+        position: relative;
+        display: flex;
+        min-height: 100svh;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+        padding: 28px clamp(22px, 6vw, 88px) 40px;
+        isolation: isolate;
+      }
+
+      .hero::after, .chapter::after {
+        position: absolute;
+        z-index: -1;
+        content: "";
+        inset: 0;
+        background: linear-gradient(90deg, rgb(10 9 10 / 78%), rgb(10 9 10 / 24%) 76%),
+          linear-gradient(0deg, rgb(10 9 10 / 76%), transparent 62%);
+      }
+
+      .hero-video, .chapter-video {
+        position: absolute;
+        z-index: -2;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 38%;
+        filter: saturate(.72) brightness(.74);
+      }
+
+      .hero-video { transform: scale(1.06) translateY(var(--hero-parallax, 0px)); }
+
+      .hero-3d {
+        position: absolute;
+        z-index: -1;
+        top: 50%;
+        right: clamp(5vw, 11vw, 170px);
+        width: clamp(190px, 25vw, 350px);
+        aspect-ratio: 1;
+        perspective: 900px;
+        transform: translateY(-50%) rotateX(var(--hero-tilt-x, 0deg)) rotateY(var(--hero-tilt-y, 0deg));
+        transition: transform 450ms cubic-bezier(.2, .7, .2, 1);
+        pointer-events: none;
+      }
+
+      .hero-orbit {
+        position: absolute;
+        inset: 4%;
+        border: 1px solid rgb(232 194 140 / 38%);
+        border-radius: 50%;
+        transform: rotateX(68deg) rotateZ(-24deg);
+        box-shadow: 0 0 35px rgb(232 194 140 / 8%);
+        animation: orbit-drift 18s linear infinite;
+      }
+
+      .hero-orbit::before, .hero-orbit::after {
+        position: absolute;
+        inset: 12%;
+        border: 1px solid rgb(247 241 233 / 21%);
+        border-radius: 50%;
+        content: "";
+        transform: rotateY(58deg);
+      }
+
+      .hero-orbit::after {
+        inset: 24%;
+        border-color: rgb(215 140 134 / 45%);
+        transform: rotateY(-62deg);
+      }
+
+      .hero-medallion {
+        position: absolute;
+        inset: 23%;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgb(255 235 198 / 68%);
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 34% 26%, rgb(255 255 255 / 27%), transparent 34%),
+          radial-gradient(circle at 50% 42%, #765047 0, #392928 50%, #181414 78%);
+        box-shadow: inset 0 0 30px rgb(255 225 180 / 12%), 0 22px 65px rgb(0 0 0 / 46%), 0 0 45px rgb(232 194 140 / 16%);
+        color: #f5d6a5;
+        font: italic clamp(66px, 9vw, 118px)/1 Georgia, serif;
+        text-shadow: 0 5px 22px rgb(0 0 0 / 50%);
+        transform: translateZ(42px);
+        animation: medallion-float 5s ease-in-out infinite;
+      }
+
+      .hero-medallion::after {
+        position: absolute;
+        inset: 9px;
+        border: 1px solid rgb(232 194 140 / 32%);
+        border-radius: inherit;
+        content: "";
+      }
+
+      .hero-orbit-star {
+        position: absolute;
+        top: 15%;
+        left: 16%;
+        color: #fff1d2;
+        font-size: 19px;
+        text-shadow: 0 0 18px var(--gold);
+        transform: translateZ(55px);
+      }
+
+      @keyframes orbit-drift { to { transform: rotateX(68deg) rotateZ(336deg); } }
+      @keyframes medallion-float { 50% { transform: translate3d(0, -9px, 42px) rotateY(7deg); } }
+
+      .topbar, .topbar-mark, .topbar-date, .hero-bottom, .scroll-cue,
+      .section-heading, .gift-card, .footer-line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .topbar {
+        position: relative;
+        z-index: 1;
+        font-size: 11px;
+        letter-spacing: .2em;
+        text-transform: uppercase;
+      }
+
+      .topbar-mark { gap: 12px; }
+      .monogram {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border: 1px solid rgb(232 194 140 / 70%);
+        border-radius: 50%;
+        color: var(--gold);
+        font: 16px Georgia, serif;
+        letter-spacing: 0;
+      }
+
+      .topbar-date { gap: 10px; color: var(--muted); }
+      .topbar-date::before { width: 26px; height: 1px; background: var(--gold); content: ""; }
+
+      .hero-copy { max-width: 860px; padding: 54px 0 42px; }
+      .eyebrow {
+        margin: 0 0 23px;
+        color: var(--gold);
+        font-size: 11px;
+        letter-spacing: .28em;
+        line-height: 1.7;
+        text-transform: uppercase;
+      }
+
+      h1, h2, .serif {
+        font-family: "Bodoni 72", "Didot", "Times New Roman", Georgia, serif;
+        font-weight: 400;
+      }
+
+      h1 {
+        max-width: 900px;
+        margin: 0;
+        font-size: clamp(58px, 10.2vw, 148px);
+        letter-spacing: -.055em;
+        line-height: .9;
+      }
+
+      h1 span { display: block; color: var(--gold); font-style: italic; }
+      .hero-name {
+        margin: 28px 0 0;
+        color: rgb(247 241 233 / 84%);
+        font-size: clamp(11px, 1.3vw, 14px);
+        letter-spacing: .2em;
+        text-transform: uppercase;
+      }
+
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+
+      .hero-age {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 20px;
+        color: var(--gold);
+        font-size: 10px;
+        letter-spacing: .24em;
+        text-transform: uppercase;
+      }
+
+      .hero-age::before, .hero-age::after { width: 22px; height: 1px; background: currentColor; content: ""; }
+
+      .hero-action {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 0 19px;
+        border: 1px solid rgb(232 194 140 / 72%);
+        background: var(--gold);
+        color: #1a1410;
+        font-size: 10px;
+        font-weight: 650;
+        letter-spacing: .13em;
+        text-decoration: none;
+        text-transform: uppercase;
+        transition: transform 180ms ease, background 180ms ease;
+      }
+
+      .hero-action:hover { transform: translateY(-2px); background: #f1d5aa; }
+      .hero-action.secondary { background: rgb(17 16 15 / 30%); color: var(--ink); }
+      .hero-action.secondary:hover { background: rgb(17 16 15 / 70%); }
+      .hero-action:disabled { cursor: wait; opacity: .75; }
+      .music-feedback { min-height: 20px; margin: 10px 0 0; color: var(--gold); font-size: 11px; }
+      .visit-count {
+        display: inline-flex;
+        margin: 0 0 14px;
+        padding: 6px 9px;
+        border: 1px solid rgb(232 194 140 / 28%);
+        color: var(--muted);
+        font-size: 9px;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+
+      .hero-bottom { gap: 20px; }
+      .hero-note { max-width: 310px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+      .scroll-cue { gap: 12px; color: var(--muted); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+      .scroll-cue span { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgb(247 241 233 / 42%); border-radius: 50%; color: var(--gold); }
+
+      .intro {
+        position: relative;
+        display: grid;
+        min-height: 76vh;
+        place-items: center;
+        padding: 120px 24px;
+        overflow: hidden;
+        text-align: center;
+      }
+
+      .intro::before {
+        position: absolute;
+        width: min(65vw, 720px);
+        aspect-ratio: 1;
+        border: 1px solid rgb(232 194 140 / 13%);
+        border-radius: 50%;
+        box-shadow: 0 0 0 55px rgb(232 194 140 / 3%), 0 0 0 110px rgb(232 194 140 / 2%);
+        content: "";
+        pointer-events: none;
+      }
+
+      .intro-content { position: relative; max-width: 770px; }
+      .intro h2 {
+        margin: 0;
+        font-size: clamp(40px, 6.4vw, 82px);
+        letter-spacing: -.04em;
+        line-height: 1.08;
+      }
+
+      .intro h2 em { color: var(--gold); font-weight: 400; }
+      .intro p:last-child { max-width: 490px; margin: 25px auto 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
+      .intro .scroll-cue { justify-content: center; margin-top: 30px; text-decoration: none; }
+
+      .surprise {
+        position: relative;
+        padding: 30px clamp(22px, 7vw, 100px) clamp(90px, 12vw, 150px);
+      }
+
+      .surprise-inner {
+        display: grid;
+        max-width: 1140px;
+        min-height: 490px;
+        grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+        align-items: center;
+        margin: 0 auto;
+        border: 1px solid rgb(232 194 140 / 24%);
+        background: linear-gradient(125deg, rgb(105 59 59 / 22%), transparent 55%), #181514;
+      }
+
+      .surprise-art {
+        position: relative;
+        min-height: 490px;
+        overflow: hidden;
+        background: #372b27;
+      }
+
+      .surprise-art img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 32%;
+        filter: saturate(.78) brightness(.76);
+        transition: transform 900ms cubic-bezier(.2, .7, .2, 1);
+      }
+
+      .surprise-inner:hover .surprise-art img { transform: scale(1.035); }
+      .surprise-art::after {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(0deg, rgb(12 10 10 / 65%), transparent 58%);
+        content: "";
+      }
+
+      .surprise-art-label { position: absolute; z-index: 1; bottom: 24px; left: 26px; color: white; font: italic 22px Georgia, serif; }
+      .surprise-copy { padding: clamp(30px, 6vw, 76px); }
+      .surprise-copy h2 { margin: 0; font-size: clamp(36px, 5vw, 62px); letter-spacing: -.04em; line-height: 1.03; }
+      .surprise-copy h2 em { color: var(--gold); }
+      .surprise-copy > p:not(.eyebrow) { margin: 20px 0 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
+
+      .letter-button, .wish-button {
+        min-height: 48px;
+        margin-top: 26px;
+        padding: 0 20px;
+        border: 1px solid var(--gold);
+        background: transparent;
+        color: var(--gold);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        transition: background 180ms ease, color 180ms ease;
+      }
+
+      .letter-button:hover, .wish-button:hover { background: var(--gold); color: #17120e; }
+      .letter-button:disabled { cursor: default; opacity: .72; }
+      .letter-button.secondary { border-color: rgb(232 194 140 / 38%); color: var(--muted); }
+      .letter-button.secondary:hover { border-color: var(--gold); color: #17120e; }
+      .blow-options { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+      .blow-options .letter-button { margin-top: 0; }
+
+      .letter-gate {
+        display: grid;
+        justify-items: center;
+        gap: 13px;
+        margin-top: 25px;
+        padding: 28px 20px;
+        border: 1px solid rgb(232 194 140 / 25%);
+        background: linear-gradient(145deg, rgb(255 248 235 / 7%), rgb(215 140 134 / 4%));
+        text-align: center;
+      }
+
+      .letter-seal {
+        display: grid;
+        width: 54px;
+        aspect-ratio: 1;
+        place-items: center;
+        border: 1px solid rgb(232 194 140 / 66%);
+        border-radius: 50%;
+        background: radial-gradient(circle, rgb(215 140 134 / 65%), #6e4140);
+        box-shadow: 0 0 24px rgb(215 140 134 / 28%);
+        color: #fff3dc;
+        font: italic 22px Georgia, serif;
+      }
+
+      .letter-gate p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+      .tap-progress { width: min(100%, 260px); height: 4px; overflow: hidden; background: rgb(255 255 255 / 12%); }
+      .tap-progress span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--rose), var(--gold)); transition: width 180ms ease; }
+      .tap-count { color: var(--gold) !important; font-variant-numeric: tabular-nums; letter-spacing: .12em; }
+      .letter-button.is-tapped { animation: letter-tap 180ms ease; }
+      @keyframes letter-tap { 50% { transform: scale(.96); box-shadow: 0 0 22px rgb(232 194 140 / 35%); } }
+
+      .letter-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 650ms ease, opacity 400ms ease, margin 400ms ease;
+      }
+
+      .letter-content.is-open { max-height: 1400px; margin-top: 22px; opacity: 1; }
+      .letter-paper {
+        position: relative;
+        padding: clamp(24px, 4vw, 38px);
+        border: 1px solid #dbc8aa;
+        background:
+          repeating-linear-gradient(transparent 0 30px, rgb(134 110 83 / 12%) 30px 31px),
+          linear-gradient(135deg, #fff8eb, #eee0c8);
+        box-shadow: 0 16px 38px rgb(0 0 0 / 30%);
+        color: #382d26;
+        transform: translateY(14px) rotate(-.5deg);
+        transition: transform 650ms cubic-bezier(.2, .7, .2, 1);
+      }
+
+      .letter-content.is-open .letter-paper { transform: translateY(0) rotate(0); }
+      .letter-to { margin: 0 0 17px; color: #89694b; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+      .letter-content .letter-to { color: #89694b; font: 10px/1.5 "Avenir Next", Avenir, sans-serif; letter-spacing: .18em; }
+      .letter-content p { margin: 0 0 14px; color: #382d26; font: 16px/1.85 Georgia, serif; }
+      .letter-content .letter-signature { margin-bottom: 0; color: #976847; font-style: italic; }
+      .composer-button { margin-left: 8px; }
+      .letter-composer {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 600ms ease, opacity 400ms ease, margin 400ms ease;
+      }
+
+      .letter-composer.is-open { max-height: 700px; margin-top: 24px; opacity: 1; }
+      .letter-composer label { display: block; margin: 0 0 8px; color: var(--gold); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+      .letter-composer input, .letter-composer textarea {
+        width: 100%;
+        margin-bottom: 16px;
+        padding: 13px 14px;
+        border: 1px solid rgb(247 241 233 / 20%);
+        border-radius: 0;
+        background: rgb(255 255 255 / 3%);
+        color: var(--ink);
+        font: 14px/1.7 "Avenir Next", Avenir, sans-serif;
+      }
+
+      .letter-composer input:focus, .letter-composer textarea:focus { outline: 1px solid var(--gold); outline-offset: 2px; }
+      .letter-composer textarea { min-height: 155px; max-height: 250px; resize: vertical; }
+      .letter-composer .letter-button { margin-top: 0; }
+      .letter-guidance { margin: 0 0 17px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+      .letter-feedback { min-height: 22px; margin: 12px 0 0; color: var(--gold); font-size: 12px; }
+
+      .chapter {
+        position: relative;
+        display: flex;
+        min-height: min(820px, 100svh);
+        align-items: flex-end;
+        overflow: hidden;
+        padding: clamp(40px, 8vw, 110px);
+        isolation: isolate;
+      }
+
+      .chapter::after {
+        background: linear-gradient(0deg, rgb(10 9 10 / 88%), transparent 76%),
+          linear-gradient(90deg, rgb(10 9 10 / 35%), transparent 70%);
+      }
+
+      .chapter-video { object-position: center 35%; transform: scale(1.06) translateY(var(--chapter-parallax, 0px)); }
+      .chapter-copy { max-width: 590px; }
+      .chapter h2 { margin: 0; font-size: clamp(44px, 7vw, 88px); letter-spacing: -.045em; line-height: .98; }
+      .chapter h2 em { color: var(--gold); }
+      .chapter-copy > p:last-child { max-width: 420px; margin: 22px 0 0; color: rgb(247 241 233 / 78%); font-size: 14px; line-height: 1.9; }
+      .chapter::after { background: linear-gradient(0deg, rgb(10 9 10 / 91%), rgb(10 9 10 / 12%) 83%), linear-gradient(90deg, rgb(10 9 10 / 55%), transparent 82%); }
+      .chapter-object {
+        position: absolute;
+        top: 12%;
+        right: clamp(7vw, 15vw, 220px);
+        width: clamp(210px, 30vw, 410px);
+        aspect-ratio: .74;
+        perspective: 1100px;
+        transform-style: preserve-3d;
+        transition: transform 650ms cubic-bezier(.2, .7, .2, 1);
+      }
+
+      .chapter-frame {
+        position: absolute;
+        inset: 0;
+        padding: 12px;
+        border: 1px solid rgb(255 239 211 / 54%);
+        background: linear-gradient(145deg, rgb(255 255 255 / 19%), rgb(232 194 140 / 5%) 42%, rgb(0 0 0 / 30%));
+        box-shadow: 0 35px 90px rgb(0 0 0 / 48%), inset 0 0 25px rgb(255 255 255 / 7%);
+        transform: rotateY(calc(-12deg + var(--chapter-tilt-y, 0deg))) rotateX(calc(4deg + var(--chapter-tilt-x, 0deg))) translateZ(20px);
+        transform-style: preserve-3d;
+      }
+
+      .chapter-frame::before {
+        position: absolute;
+        z-index: 1;
+        inset: 12px;
+        border: 1px solid rgb(255 239 211 / 28%);
+        content: "";
+        pointer-events: none;
+        transform: translateZ(25px);
+      }
+
+      .chapter-frame img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.78) brightness(.82); }
+      .chapter-caption {
+        position: absolute;
+        right: -28px;
+        bottom: 11%;
+        z-index: 2;
+        padding: 15px 19px;
+        border: 1px solid rgb(232 194 140 / 48%);
+        background: rgb(20 17 16 / 85%);
+        color: var(--gold);
+        font: italic 17px Georgia, serif;
+        letter-spacing: .04em;
+        transform: translateZ(65px) rotateY(-12deg);
+      }
+
+      .chapter-continue {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 30px;
+        color: var(--gold);
+        font-size: 10px;
+        letter-spacing: .18em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      .chapter-continue span { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgb(232 194 140 / 55%); border-radius: 50%; transition: transform 250ms ease, background 250ms ease; }
+      .chapter-continue:hover span { background: rgb(232 194 140 / 15%); transform: translateX(4px); }
+
+      .moments { position: relative; padding: clamp(70px, 10vh, 110px) 0; overflow: hidden; }
+      .moments-pin {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .section-heading { align-items: flex-end; gap: 24px; margin: 0 7vw 5vh; }
+      .section-heading h2 { margin: 0; font-size: clamp(38px, 6vw, 74px); letter-spacing: -.04em; line-height: 1; }
+      .section-heading p { max-width: 260px; margin: 0 0 4px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+
+      .moment-grid {
+        display: flex;
+        position: relative;
+        width: 100%;
+        gap: 3vw;
+        padding: 0 7vw;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 7vw;
+        scroll-behavior: smooth;
+      }
+
+      .moment-grid::-webkit-scrollbar { display: none; }
+
+      .moment {
+        scroll-snap-align: start;
+      }
+
+      .moment {
+        position: relative;
+        transform-style: preserve-3d;
+        width: min(78vw, 940px);
+        height: 62svh;
+        flex: 0 0 min(78vw, 940px);
+        overflow: hidden;
+        background: #282220;
+        isolation: isolate;
+        opacity: .68;
+        transform: perspective(1400px) scale(.94) rotateY(var(--gallery-rotation, 0deg));
+        transition: opacity 450ms ease, transform 650ms cubic-bezier(.2, .7, .2, 1);
+      }
+
+      .moment.is-active { opacity: 1; transform: perspective(1400px) scale(1) rotateY(0); }
+      .moment::after {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background: linear-gradient(0deg, rgb(11 10 10 / 78%), transparent 54%);
+        content: "";
+      }
+
+      .moment video {
+        position: absolute;
+        z-index: -2;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: saturate(.78) brightness(.78);
+        transition: transform 700ms cubic-bezier(.2, .7, .2, 1);
+      }
+
+      .moment:hover video { transform: scale(1.045); }
+      .moment-photo {
+        display: grid;
+        height: 100%;
+        place-items: center;
+        background: radial-gradient(ellipse at 50% 42%, rgb(148 97 82 / 54%), #211b1a 75%);
+      }
+
+      .moment-photo img {
+        width: min(58%, 250px);
+        max-height: 72%;
+        padding: 10px 10px 32px;
+        background: #f1e7d8;
+        box-shadow: 0 20px 50px rgb(0 0 0 / 40%);
+        object-fit: contain;
+        transform: rotate(-3deg);
+        transition: transform 500ms ease;
+      }
+
+      .moment:hover .moment-photo img { transform: rotate(0) scale(1.025); }
+
+      .moment figcaption { position: absolute; right: 22px; bottom: 23px; left: 22px; }
+      .moment-number { color: var(--gold); font-size: 10px; letter-spacing: .2em; }
+      .moment-title { margin: 9px 0 0; font: 26px Georgia, serif; }
+
+      .gallery-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 3vh 7vw 0;
+      }
+
+      .gallery-step { color: var(--muted); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+      .gallery-arrows { display: flex; gap: 10px; }
+      .gallery-arrow {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border: 1px solid rgb(232 194 140 / 48%);
+        border-radius: 50%;
+        background: transparent;
+        color: var(--gold);
+        font-size: 18px;
+        transition: background 180ms ease, color 180ms ease, opacity 180ms ease;
+      }
+
+      .gallery-arrow:hover:not(:disabled) { background: var(--gold); color: #17120e; }
+      .gallery-arrow:disabled { cursor: default; opacity: .35; }
+
+      .gallery-scroll-cue { display: flex; justify-content: center; margin: 28px 0 0; }
+      .gallery-scroll-cue a { color: var(--gold); font-size: 10px; letter-spacing: .18em; text-decoration: none; text-transform: uppercase; }
+      .gallery-scroll-cue a span { display: inline-grid; width: 34px; height: 34px; margin-left: 10px; place-items: center; border: 1px solid rgb(232 194 140 / 50%); border-radius: 50%; }
+
+      .birthday-scene {
+        position: relative;
+        display: grid;
+        min-height: 80svh;
+        grid-template-columns: 1.05fr .95fr;
+        align-items: center;
+        gap: 4vw;
+        padding: clamp(80px, 10vw, 140px) clamp(24px, 9vw, 130px);
+        overflow: hidden;
+        background: radial-gradient(ellipse at 76% 50%, rgb(215 140 134 / 14%), transparent 34%);
+      }
+
+      .birthday-copy { max-width: 590px; }
+      .birthday-copy h2 { margin: 0; font-size: clamp(42px, 6.4vw, 82px); letter-spacing: -.045em; line-height: .98; }
+      .birthday-copy h2 em { color: var(--gold); }
+      .birthday-copy > p:not(.eyebrow) { max-width: 430px; margin: 22px 0 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
+      .birthday-response { min-height: 25px; margin: 16px 0 0; color: var(--gold); font: italic 15px Georgia, serif; }
+
+      .cake-stage {
+        position: relative;
+        display: grid;
+        min-height: 430px;
+        place-items: center;
+      }
+
+      .cake-glow {
+        position: absolute;
+        width: min(74vw, 410px);
+        aspect-ratio: 1;
+        border: 1px solid rgb(232 194 140 / 13%);
+        border-radius: 50%;
+        box-shadow: 0 0 80px rgb(215 140 134 / 10%), 0 0 0 34px rgb(232 194 140 / 3%);
+      }
+
+      .cake { position: relative; width: min(78%, 330px); padding-top: 40px; }
+      .cake-stage { perspective: 1000px; }
+      .cake { transform: rotateX(7deg) rotateY(-7deg); transform-style: preserve-3d; filter: drop-shadow(0 30px 28px rgb(0 0 0 / 24%)); }
+      .cake-base { transform: translateZ(12px); }
+      .cake-plate { position: relative; transform: translateZ(20px); }
+      .candle-row { position: relative; z-index: 2; display: flex; justify-content: center; gap: 4px; margin-bottom: -2px; }
+      .candle { position: relative; width: 12px; height: 58px; border-radius: 4px 4px 0 0; background: repeating-linear-gradient(135deg, #f8ddad 0 8px, #d78c86 8px 14px); }
+      .flame {
+        position: absolute;
+        top: -19px;
+        left: 50%;
+        width: 12px;
+        height: 18px;
+        border-radius: 80% 10% 70% 50%;
+        background: radial-gradient(ellipse at 60% 65%, #fff8cc 0 18%, #ffc765 45%, #e87541 78%);
+        filter: drop-shadow(0 0 9px rgb(255 198 101 / 90%));
+        transform: translateX(-50%) rotate(42deg);
+        transform-origin: 50% 100%;
+        animation: flame-flicker 650ms ease-in-out infinite alternate;
+      }
+
+      .candle:nth-child(2) .flame { animation-delay: -270ms; }
+      .candle:nth-child(3) .flame { animation-delay: -430ms; }
+      .cake-base {
+        position: relative;
+        height: 90px;
+        border: 1px solid rgb(255 255 255 / 17%);
+        border-radius: 50% 50% 12px 12px / 22% 22% 12px 12px;
+        background: linear-gradient(90deg, #98574d, #d3957b 48%, #a96559);
+        box-shadow: 0 16px 28px rgb(0 0 0 / 35%);
+      }
+
+      .cake-base::before {
+        position: absolute;
+        top: 16px;
+        right: 0;
+        left: 0;
+        height: 24px;
+        border-radius: 50%;
+        background: linear-gradient(90deg, #f3d9b8, #fff1d9 48%, #e7c7a6);
+        content: "";
+      }
+
+      .cake-base::after {
+        position: absolute;
+        right: -5px;
+        bottom: -7px;
+        left: -5px;
+        height: 20px;
+        border-radius: 50%;
+        background: #6d4240;
+        content: "";
+      }
+
+      .cake-plate { height: 14px; margin: 3px -15px 0; border-radius: 50%; background: linear-gradient(#f7e4c4, #ad8b70); }
+      .cake-sprinkle { position: absolute; z-index: 1; top: 42px; left: 18%; width: 8px; height: 3px; border-radius: 3px; background: #fff3d4; transform: rotate(20deg); }
+      .cake-sprinkle:nth-of-type(2) { top: 52px; left: 47%; background: #8d4345; transform: rotate(-24deg); }
+      .cake-sprinkle:nth-of-type(3) { top: 44px; left: 75%; background: #f7e5c4; transform: rotate(50deg); }
+      .cake.is-blown .flame { animation: extinguish 260ms ease forwards; }
+      .cake.is-blown { animation: cake-celebrate 650ms ease; }
+      @keyframes flame-flicker { from { opacity: .8; transform: translateX(-50%) rotate(37deg) scale(.91); } to { opacity: 1; transform: translateX(-50%) rotate(49deg) scale(1.08); } }
+      @keyframes extinguish { to { opacity: 0; transform: translate(-50%, -13px) scale(.2); } }
+      @keyframes cake-celebrate { 35% { transform: scale(1.07) rotate(-1deg); } 70% { transform: scale(1.02) rotate(1deg); } }
+
+      .wish {
+        padding: 20px clamp(22px, 7vw, 100px) clamp(100px, 12vw, 160px);
+      }
+
+      .wish-card {
+        position: relative;
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: clamp(36px, 8vw, 92px);
+        border: 1px solid rgb(232 194 140 / 35%);
+        background: radial-gradient(ellipse at 50% 0%, rgb(215 140 134 / 13%), transparent 65%), #171514;
+        text-align: center;
+      }
+
+      .wish-card::before, .wish-card::after {
+        position: absolute;
+        width: 54px;
+        height: 54px;
+        border-color: var(--gold);
+        border-style: solid;
+        content: "";
+        opacity: .7;
+      }
+
+      .wish-card::before { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
+      .wish-card::after { right: 12px; bottom: 12px; border-width: 0 1px 1px 0; }
+      .wish-card h2 { margin: 0; font-size: clamp(38px, 6.4vw, 76px); letter-spacing: -.04em; }
+      .wish-card h2 em { color: var(--gold); }
+      .wish-message { max-width: 650px; margin: 23px auto 0; color: var(--muted); font: clamp(16px, 2vw, 19px)/1.9 Georgia, serif; }
+
+      .gift-card {
+        max-width: 670px;
+        margin: 45px auto 0;
+        padding: 19px 22px;
+        border: 1px solid rgb(247 241 233 / 16%);
+        background: rgb(255 255 255 / 3%);
+        gap: 20px;
+        text-align: left;
+      }
+
+      .gift-info { display: grid; gap: 7px; }
+      .gift-label { color: var(--gold); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+      .gift-number { font-size: 15px; letter-spacing: .08em; user-select: all; -webkit-user-select: all; }
+      .wave-gift-card {
+        flex-wrap: wrap;
+        margin-top: 30px;
+        border-color: rgb(232 194 140 / 48%);
+        background: radial-gradient(ellipse at 18% 0%, rgb(232 194 140 / 13%), transparent 62%), rgb(255 255 255 / 3%);
+        box-shadow: 0 16px 42px rgb(0 0 0 / 18%);
+      }
+      .wave-gift-card .gift-info { flex: 1 1 250px; }
+      .wave-instructions { max-width: 430px; color: var(--muted); font-size: 12px; line-height: 1.7; letter-spacing: 0; text-transform: none; }
+      .wave-gift-card .copy-button { min-width: 220px; background: var(--gold); color: #17120e; font-weight: 650; }
+      .wave-feedback { flex-basis: 100%; min-height: 18px; margin: 0; color: var(--gold); font-size: 12px; }
+      .wish-form { max-width: 670px; margin: 36px auto 0; text-align: left; }
+      .wish-form label { display: block; margin-bottom: 10px; color: var(--gold); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+      .wish-form textarea {
+        width: 100%;
+        min-height: 104px;
+        resize: vertical;
+        padding: 15px 16px;
+        border: 1px solid rgb(247 241 233 / 20%);
+        border-radius: 0;
+        background: rgb(255 255 255 / 3%);
+        color: var(--ink);
+        font: 14px/1.7 "Avenir Next", Avenir, sans-serif;
+      }
+
+      .wish-form textarea:focus { outline: 1px solid var(--gold); outline-offset: 2px; }
+      .wish-button { margin-top: 13px; }
+      .game-gate { max-width: 670px; margin: 28px auto 0; padding-top: 25px; border-top: 1px solid rgb(232 194 140 / 20%); }
+      .game-gate > p, .game-panel > p { color: var(--muted); font-size: 13px; line-height: 1.8; }
+      .game-panel h3 { margin: 0; font-size: clamp(30px, 4vw, 46px); }
+      .game-start {
+        min-height: 50px;
+        padding: 0 22px;
+        border: 1px solid var(--gold);
+        background: var(--gold);
+        color: #17120e;
+        font-size: 10px;
+        font-weight: 650;
+        letter-spacing: .15em;
+        text-transform: uppercase;
+      }
+
+      .game-panel { margin-top: 24px; }
+      .game-score { color: var(--gold) !important; font-variant-numeric: tabular-nums; }
+      .star-board {
+        position: relative;
+        width: min(100%, 620px);
+        height: clamp(240px, 36vw, 340px);
+        margin: 22px auto 0;
+        overflow: hidden;
+        border: 1px solid rgb(232 194 140 / 28%);
+        background: radial-gradient(ellipse at 50% 50%, rgb(232 194 140 / 10%), transparent 70%), linear-gradient(145deg, rgb(255 255 255 / 4%), rgb(255 255 255 / 1%));
+        touch-action: manipulation;
+      }
+
+      .game-star {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: grid;
+        width: 64px;
+        height: 64px;
+        place-items: center;
+        border: 1px solid rgb(255 226 165 / 70%);
+        border-radius: 50%;
+        background: radial-gradient(circle, rgb(255 238 196 / 30%), rgb(232 194 140 / 9%) 65%, transparent);
+        box-shadow: 0 0 28px rgb(232 194 140 / 22%);
+        color: #fff0c8;
+        font-size: 31px;
+        transition: left 700ms cubic-bezier(.2, .75, .25, 1), top 700ms cubic-bezier(.2, .75, .25, 1), transform 220ms ease, opacity 220ms ease;
+        animation: star-pulse 1200ms ease-in-out infinite alternate;
+      }
+
+      .game-star:hover { transform: scale(1.14); }
+      .game-star:focus-visible { outline: 2px solid #fff0c8; outline-offset: 3px; }
+      .game-star.is-caught { opacity: 0; transform: scale(1.6) rotate(90deg); pointer-events: none; }
+      @keyframes star-pulse { from { filter: brightness(.8); } to { filter: brightness(1.4); } }
+      .final-surprise { max-width: 740px; margin: 54px auto 0; padding-top: 45px; border-top: 1px solid rgb(232 194 140 / 24%); animation: final-arrival 900ms cubic-bezier(.2, .7, .2, 1) both; }
+      @keyframes final-arrival { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+
+      .copy-button, .share-button {
+        min-height: 44px;
+        padding: 0 17px;
+        border: 1px solid rgb(232 194 140 / 60%);
+        background: transparent;
+        color: var(--ink);
+        font-size: 11px;
+        letter-spacing: .09em;
+        text-transform: uppercase;
+        transition: background 180ms ease, color 180ms ease;
+      }
+
+      .copy-button:hover, .share-button:hover { background: var(--gold); color: #17120e; }
+      .share-button { margin-top: 24px; }
+      .toast { min-height: 20px; margin: 12px 0 0; color: var(--gold); font-size: 12px; }
+      .local-keepsakes { margin: 58px auto 0; padding-top: 40px; border-top: 1px solid rgb(232 194 140 / 24%); text-align: left; }
+      .local-keepsakes > h3 { margin: 0; font-size: clamp(32px, 4vw, 48px); }
+      .local-disclosure, .voice-box > p { max-width: 650px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+      .guestbook-form { display: grid; max-width: 670px; gap: 9px; margin-top: 26px; }
+      .guestbook-form label { margin-top: 8px; color: var(--gold); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+      .guestbook-form input, .guestbook-form textarea {
+        width: 100%;
+        padding: 13px 14px;
+        border: 1px solid rgb(247 241 233 / 20%);
+        border-radius: 0;
+        background: rgb(255 255 255 / 3%);
+        color: var(--ink);
+        font: 14px/1.7 "Avenir Next", Avenir, sans-serif;
+      }
+
+      .guestbook-form textarea { min-height: 90px; resize: vertical; }
+      .local-feedback { min-height: 20px; margin: 5px 0; color: var(--gold); font-size: 12px; }
+      .guestbook-wall { margin-top: 26px; }
+      .guestbook-wall h4, .voice-box h4 { margin: 0 0 15px; color: var(--gold); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+      .guestbook-list, .voice-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+      .guestbook-item, .voice-item { padding: 17px; border: 1px solid rgb(247 241 233 / 13%); background: rgb(255 255 255 / 3%); }
+      .guestbook-item strong { color: var(--gold); font: italic 16px Georgia, serif; }
+      .guestbook-item p { margin: 8px 0 13px; color: var(--ink); font: 15px/1.7 Georgia, serif; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .guestbook-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .guestbook-actions button, .local-clear { min-height: 34px; padding: 0 11px; border: 1px solid rgb(232 194 140 / 40%); background: transparent; color: var(--muted); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+      .local-clear { margin-top: 15px; }
+      .voice-box { margin-top: 42px; padding-top: 30px; border-top: 1px solid rgb(247 241 233 / 12%); }
+      .voice-controls { display: flex; flex-wrap: wrap; gap: 9px; }
+      .voice-item { display: grid; gap: 12px; }
+      .voice-item audio { width: 100%; }
+      .voice-item time { color: var(--muted); font-size: 10px; }
+      .voice-item button { justify-self: start; min-height: 34px; padding: 0 11px; border: 1px solid rgb(232 194 140 / 40%); background: transparent; color: var(--muted); font-size: 9px; text-transform: uppercase; }
+
+      footer { padding: 27px clamp(22px, 6vw, 88px) 35px; border-top: 1px solid rgb(247 241 233 / 10%); }
+      .footer-line { gap: 16px; color: var(--muted); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+      .footer-heart { color: var(--rose); font-size: 16px; }
+
+      .reveal { opacity: 0; transform: translateY(28px); transition: opacity 850ms ease, transform 850ms cubic-bezier(.2, .65, .25, 1); }
+      .reveal.is-visible { opacity: 1; transform: translateY(0); }
+      @media (max-width: 700px) {
+        .hero { min-height: 100svh; padding: 20px 22px 28px; }
+        .hero-video { object-position: 54% center; }
+        .hero-3d { top: 25%; right: 4vw; width: 145px; opacity: .8; }
+        .hero-medallion { font-size: 60px; }
+        .hero-orbit-star { font-size: 13px; }
+        .topbar { font-size: 9px; }
+        .topbar-date { gap: 7px; letter-spacing: .12em; }
+        .topbar-date::before { width: 15px; }
+        .hero-copy { padding: 40px 0; }
+        .hero-actions { gap: 9px; margin-top: 25px; }
+        .hero-action { min-height: 44px; padding: 0 12px; font-size: 9px; letter-spacing: .1em; }
+        .hero-age { font-size: 9px; letter-spacing: .17em; }
+        .hero-bottom { align-items: flex-end; }
+        .hero-note { max-width: 230px; font-size: 12px; }
+        .intro { min-height: 68svh; padding: 100px 25px; }
+        .intro::before { width: 75vw; }
+        .section-heading { align-items: flex-start; flex-direction: column; margin: 0 22px 28px; }
+        .section-heading p { max-width: 340px; }
+        .moment-grid { gap: 14px; padding: 0 22px 12px; scroll-padding-inline: 22px; }
+        .moment { width: calc(100vw - 58px); max-width: 430px; height: min(112vw, 500px); flex-basis: calc(100vw - 58px); }
+        .moment figcaption { right: 17px; bottom: 18px; left: 17px; }
+        .gallery-controls { margin: 22px 22px 0; }
+        .gallery-arrow { width: 40px; height: 40px; }
+        .surprise { padding: 0 22px 90px; }
+        .surprise-inner { grid-template-columns: 1fr; }
+        .surprise-art { min-height: 340px; }
+        .surprise-copy { padding: 32px 26px 38px; }
+        .letter-content p { font-size: 15px; }
+        .composer-button { margin-left: 0; }
+        .chapter { min-height: 76svh; padding: 35px 24px 48px; }
+        .chapter-video { object-position: 55% center; }
+        .chapter-object { top: 7%; right: 12%; width: min(52vw, 230px); }
+        .chapter-caption { right: -18px; padding: 11px 13px; font-size: 14px; }
+        .chapter-copy { position: relative; z-index: 2; }
+        .chapter-continue { margin-top: 22px; }
+        .birthday-scene { min-height: 0; grid-template-columns: 1fr; gap: 10px; padding: 92px 25px 82px; }
+        .cake-stage { min-height: 340px; }
+        .cake { width: min(76%, 280px); }
+        .blow-options { flex-direction: column; }
+        .blow-options .letter-button { width: 100%; }
+        .candle { width: 10px; height: 49px; }
+        .candle-row { gap: 3px; }
+        .wish-form textarea { min-height: 120px; }
+        .gift-card { align-items: flex-start; flex-direction: column; }
+        .wave-gift-card .copy-button { width: 100%; }
+        .copy-button { width: 100%; }
+        .star-board { height: 255px; }
+        .game-star { width: 58px; height: 58px; font-size: 27px; }
+        .footer-line { align-items: flex-start; flex-direction: column; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+        .reveal { opacity: 1; transform: none; }
+        .surprise, .birthday-scene, .wish { break-inside: avoid; }
+        .hero-orbit, .hero-medallion { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <audio id="birthday-music" src="Happy%20Birthday%20Song%20Piano%20Instrumental.mp3" loop preload="none"></audio>
+    <main>
+      <section class="hero" id="accueil" aria-labelledby="hero-title">
+        <video class="hero-video" autoplay muted loop playsinline poster="poster-hero.jpg" aria-hidden="true">
+          <source src="ari.mp4" type="video/mp4">
+        </video>
+        <div class="hero-3d" aria-hidden="true">
+          <div class="hero-orbit"></div>
+          <span class="hero-orbit-star">✦</span>
+          <span class="hero-medallion">18</span>
+        </div>
+        <div class="arrival-lights" id="arrival-lights" aria-hidden="true"></div>
+        <header class="topbar">
+          <div class="topbar-mark"><span class="monogram" aria-hidden="true">A</span><span>Une fête rien qu’à toi</span></div>
+          <span class="topbar-date">18 ans de lumière</span>
+        </header>
+        <div class="hero-copy">
+          <p class="hero-age">18 ans · aujourd’hui, tout commence</p>
+          <p class="visit-count" id="local-visit-count" aria-live="polite"></p>
+          <h1 id="hero-title">Joyeux <span>anniversaire</span></h1>
+          <p class="hero-name">Touré Ariane Marie Line</p>
+          <div class="hero-actions">
+            <button class="hero-action" id="enter-party" type="button">Entrer dans ta fête <span aria-hidden="true">✦</span></button>
+            <button class="hero-action secondary" id="toggle-music" type="button" aria-pressed="false">♫ Activer la musique</button>
+          </div>
+          <p class="music-feedback" id="music-feedback" aria-live="polite"></p>
+        </div>
+        <div class="hero-bottom">
+          <p class="hero-note">Une vidéo, des souvenirs et une surprise à chaque étape. Mets le son, puis entre.</p>
+          <span class="scroll-cue"><span aria-hidden="true">18</span><span>Une pluie de lumière arrive</span></span>
+        </div>
+      </section>
+
+      <div id="journey" hidden>
+      <section class="moments" id="moments" aria-labelledby="moments-title">
+        <div class="moments-pin">
+          <div class="section-heading reveal">
+            <div>
+              <p class="eyebrow">Un petit voyage dans tes souvenirs</p>
+              <h2 id="moments-title">18 ans, mille éclats.</h2>
+            </div>
+            <p>Les images défilent toutes seules. Tu peux aussi les faire glisser ou utiliser les flèches.</p>
+          </div>
+          <div class="moment-grid" id="moment-grid">
+            <figure class="moment is-active">
+              <video class="lazy-video" muted loop playsinline preload="none" poster="poster-ari1.jpg" aria-label="Une vidéo d’Ariane pour ouvrir le diaporama" data-src="ari1.mp4"></video>
+              <figcaption><span class="moment-number">01 — LE DÉBUT</span><p class="moment-title">Une belle aventure</p></figcaption>
+            </figure>
+            <figure class="moment">
+              <video class="lazy-video" muted loop playsinline preload="none" poster="poster-chapter.jpg" aria-label="Un souvenir vidéo d’Ariane" data-src="ari2.mp4"></video>
+              <figcaption><span class="moment-number">02 — TON HISTOIRE</span><p class="moment-title">Une belle aventure</p></figcaption>
+            </figure>
+            <figure class="moment">
+              <video class="lazy-video" muted loop playsinline preload="none" poster="poster-ari3.jpg" aria-label="Un joli moment d’Ariane" data-src="ari3.mp4"></video>
+              <figcaption><span class="moment-number">03 — TOUJOURS</span><p class="moment-title">Rayonnante</p></figcaption>
+            </figure>
+            <figure class="moment">
+              <video class="lazy-video" muted loop playsinline preload="none" poster="poster-ari4.jpg" aria-label="Un souvenir d’Ariane" data-src="ari4.mp4"></video>
+              <figcaption><span class="moment-number">04 — NATURELLEMENT</span><p class="moment-title">Inoubliable</p></figcaption>
+            </figure>
+            <figure class="moment">
+              <div class="moment-photo">
+                <img src="ari5.jpeg" alt="Un portrait d’Ariane en photo">
+              </div>
+              <figcaption><span class="moment-number">05 — UN SOUVENIR</span><p class="moment-title">Précieuse</p></figcaption>
+            </figure>
+            <figure class="moment">
+              <video class="lazy-video" muted loop playsinline preload="none" poster="poster-ari5.jpg" aria-label="Un autre joli moment d’Ariane" data-src="ari5.mp4"></video>
+              <figcaption><span class="moment-number">06 — SIMPLEMENT</span><p class="moment-title">Toi-même</p></figcaption>
+            </figure>
+            <figure class="moment">
+              <video class="lazy-video" muted loop playsinline preload="none" poster="poster-ari6.jpg" aria-label="Un dernier joli moment d’Ariane" data-src="ari6.mp4"></video>
+              <figcaption><span class="moment-number">07 — POUR TOUJOURS</span><p class="moment-title">Inoubliable</p></figcaption>
+            </figure>
+          </div>
+          <div class="gallery-controls">
+            <span class="gallery-step" id="gallery-step" aria-live="polite">01 / 07</span>
+            <div class="gallery-arrows">
+              <button class="gallery-arrow" id="gallery-previous" type="button" aria-label="Voir le souvenir précédent" disabled>←</button>
+              <button class="gallery-arrow" id="gallery-next" type="button" aria-label="Voir le souvenir suivant">→</button>
+            </div>
+          </div>
+          <div class="gallery-scroll-cue" id="gallery-scroll-cue" hidden>
+            <a href="#hommage">La suite t’attend en faisant défiler <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="intro" id="hommage" hidden>
+        <div class="intro-content reveal">
+          <p class="eyebrow">Pour toi, Ariane</p>
+          <h2>La surprise continue.<br><em>Fais défiler.</em></h2>
+          <p>Prends ton temps. La suite a été imaginée pour toi, étape après étape.</p>
+          <a class="hero-action" id="intro-letter-link" href="#chapter">Continuer le voyage <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+
+      <section class="chapter" id="chapter" aria-labelledby="chapter-title" hidden>
+        <video class="chapter-video lazy-video" muted loop playsinline preload="none" poster="poster-chapter.jpg" aria-hidden="true" data-src="ari6.mp4"></video>
+        <div class="chapter-object" aria-hidden="true">
+          <div class="chapter-frame"><img src="poster-ari4.jpg" alt=""></div>
+          <span class="chapter-caption">Un nouveau chapitre ✦</span>
+        </div>
+        <div class="chapter-copy reveal">
+          <p class="eyebrow">Le plus beau reste à écrire</p>
+          <h2 id="chapter-title">Et demain,<br><em>tous les possibles.</em></h2>
+          <p>Dix-huit ans de souvenirs derrière toi. Devant toi, mille chemins à choisir, des rêves à inventer et une lumière qui n’appartient qu’à toi.</p>
+          <a class="chapter-continue" id="chapter-letter-link" href="#surprise">Ouvrir ta lettre <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+
+      <section class="surprise" id="surprise" aria-labelledby="surprise-title" hidden>
+        <div class="surprise-inner reveal">
+          <div class="surprise-art">
+            <img src="ari6.jpeg" alt="Un portrait d’Ariane pour sa journée spéciale">
+            <span class="surprise-art-label">Pour la belle personne que tu es.</span>
+          </div>
+          <div class="surprise-copy">
+            <p class="eyebrow">Un secret scellé pour tes 18 ans</p>
+            <h2 id="surprise-title">Une lettre<br><em>rien qu’à toi.</em></h2>
+            <p>Tapote le sceau 18 fois. Chaque petit geste rapproche la lettre de son ouverture.</p>
+            <div class="letter-gate">
+              <span class="letter-seal" aria-hidden="true">A</span>
+              <button class="letter-button" id="open-letter" type="button" aria-expanded="false" aria-controls="letter-content">Tapote pour ouvrir <span aria-hidden="true">♡</span></button>
+              <div class="tap-progress" role="progressbar" aria-label="Progression d’ouverture de la lettre" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0">
+                <span id="tap-progress-fill"></span>
+              </div>
+              <p class="tap-count" id="tap-count" aria-live="polite">0 / 18 tapotements</p>
+            </div>
+            <div class="letter-content" id="letter-content" hidden inert aria-hidden="true">
+              <div class="letter-paper">
+                <p class="letter-to">À Ariane, pour ses 18 ans</p>
+                <p>Ariane, aujourd’hui tu ouvres un nouveau chapitre. Que tes 18 ans soient remplis de liberté, de belles rencontres, de rires qui font du bien et de rêves assez grands pour te porter loin.</p>
+                <p>Continue de croire en ta lumière et en tout ce que tu es capable d’accomplir. Tu mérites une année douce, audacieuse et merveilleusement à ton image.</p>
+                <p class="letter-signature">Joyeux 18e anniversaire, Ariane Marie Line. Que le meilleur commence aujourd’hui. ✨</p>
+              </div>
+            </div>
+            <button class="letter-button composer-button" id="compose-letter-button" type="button" aria-expanded="false" aria-controls="letter-composer" hidden>Écrire une lettre pour Ariane <span aria-hidden="true">✉</span></button>
+            <form class="letter-composer" id="letter-composer" aria-label="Écrire une lettre pour Ariane" inert aria-hidden="true">
+              <label for="sender-name">Ton prénom (facultatif)</label>
+              <input id="sender-name" name="sender" maxlength="60" autocomplete="name" placeholder="Signée…">
+              <label for="sender-letter">Ta lettre pour Ariane</label>
+              <textarea id="sender-letter" name="letter" maxlength="2000" placeholder="Écris ici les mots que tu aimerais lui offrir…" required></textarea>
+              <p class="letter-guidance">Ta lettre s’ouvrira dans les applications de partage de ton téléphone, ou sera copiée pour que tu puisses l’envoyer. Elle n’est pas publiée sur le site.</p>
+              <button class="letter-button" type="submit">Partager ma lettre <span aria-hidden="true">↗</span></button>
+              <p class="letter-feedback" id="letter-feedback" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="birthday-scene" id="bougies" aria-labelledby="birthday-title" hidden>
+        <div class="birthday-copy reveal">
+          <p class="eyebrow">Le grand moment</p>
+          <h2 id="birthday-title">18 bougies.<br>Un vœu.<br><em>À toi de jouer.</em></h2>
+          <p>Ferme les yeux, pense à ton vœu, puis souffle pour éteindre les 18 flammes. La suite s’allumera juste après.</p>
+          <div class="blow-options">
+            <button class="letter-button" id="blow-with-mic" type="button">Souffler au micro <span aria-hidden="true">🎙</span></button>
+            <button class="letter-button secondary" id="blow-candles" type="button" aria-pressed="false">Souffler sans micro <span aria-hidden="true">✦</span></button>
+            <button class="copy-button" id="cancel-blow-listening" type="button" hidden>Annuler l’écoute</button>
+          </div>
+          <p class="birthday-response" id="blow-feedback" aria-live="polite">L’accès au micro dépend du navigateur et d’une connexion HTTPS. Aucun son n’est enregistré ; le bouton « sans micro » fonctionne toujours.</p>
+          <p class="birthday-response" id="birthday-response" aria-live="polite"></p>
+        </div>
+        <div class="cake-stage" aria-label="Un gâteau d’anniversaire avec dix-huit bougies allumées">
+          <div class="cake-glow" aria-hidden="true"></div>
+          <div class="cake" id="birthday-cake">
+            <div class="candle-row" id="candle-row" aria-hidden="true"></div>
+            <div class="cake-base" aria-hidden="true">
+              <span class="cake-sprinkle"></span>
+              <span class="cake-sprinkle"></span>
+              <span class="cake-sprinkle"></span>
+            </div>
+            <div class="cake-plate" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wish" id="cadeaux" aria-labelledby="wish-title" hidden>
+        <div class="wish-card">
+          <p class="eyebrow">Un instant rien qu’à toi</p>
+          <h2 id="wish-title">Fais un vœu<br><em>secret.</em></h2>
+          <p class="wish-message">Écris-le ici ou garde-le au fond de ton cœur. Quand tu es prête, lance le petit jeu pour découvrir la suite.</p>
+          <div class="gift-card wave-gift-card">
+            <div class="gift-info">
+              <span class="gift-label">Envie de lui faire un cadeau ? · Wave</span>
+              <strong class="gift-number" id="wave-number">+225 01 40 84 22 73</strong>
+              <span class="wave-instructions">Copie son numéro, ouvre Wave, choisis « Envoyer » et colle-le pour lui offrir une attention.</span>
+            </div>
+            <button class="copy-button" id="copy-wave" type="button">Faire un cadeau via Wave ↗</button>
+            <p class="wave-feedback" id="wave-feedback" aria-live="polite"></p>
+          </div>
+          <form class="wish-form" id="wish-form">
+            <label for="visitor-wish">Ton vœu pour tes 18 ans</label>
+            <textarea id="visitor-wish" name="wish" maxlength="240" placeholder="Je souhaite que…" required></textarea>
+            <button class="wish-button" type="submit">Garder mon vœu ✨</button>
+          </form>
+          <p class="toast" id="wish-feedback" aria-live="polite"></p>
+          <div class="game-gate" id="game-gate" hidden>
+            <p>Ton vœu est bien gardé. Maintenant, attrape les étoiles pour faire apparaître la dernière surprise.</p>
+            <button class="game-start" id="start-game" type="button">Lancer le jeu des 18 étoiles</button>
+            <div class="game-panel" id="game-panel" hidden>
+              <p class="eyebrow">Un petit défi porte-bonheur</p>
+              <h3 class="serif">La chasse aux étoiles</h3>
+              <p>Une étoile filante se cache dans le ciel. Touche-la à chaque apparition pour en rassembler 18 — pas de chronomètre, juste un petit jeu lumineux.</p>
+              <p class="game-score" id="game-score" aria-live="polite">0 / 18 étoiles</p>
+              <div class="star-board" id="star-board" role="group" aria-label="Jeu : attrape les 18 étoiles"></div>
+              <p id="game-status" aria-live="polite">La première étoile arrive…</p>
+            </div>
+          </div>
+          <div class="final-surprise" id="final-surprise" hidden>
+            <p class="eyebrow">Tu as fait briller les 18 étoiles</p>
+            <h2 class="serif">La fête ne fait<br><em>que commencer.</em></h2>
+            <p class="wish-message">Joyeux 18e anniversaire, Ariane ! Que cette nouvelle étape t’apporte de la joie, de la liberté et des souvenirs magnifiques. Tu mérites tout le bonheur du monde. ♡</p>
+            <section class="local-keepsakes" aria-labelledby="keepsakes-title">
+              <p class="eyebrow">Une trace de cette fête</p>
+              <h3 class="serif" id="keepsakes-title">Le mur des pensées</h3>
+              <p class="local-disclosure">Les mots et les audios restent dans ce navigateur uniquement. Pour les faire parvenir à Ariane, utilise le bouton « Partager » de chaque message.</p>
+              <form id="guestbook-form" class="guestbook-form">
+                <label for="guest-name">Ton prénom (facultatif)</label>
+                <input id="guest-name" name="name" maxlength="40" autocomplete="name" placeholder="Signée…">
+                <label for="guest-message">Un mot pour Ariane</label>
+                <textarea id="guest-message" name="message" maxlength="280" placeholder="Joyeux anniversaire, Ariane…" required></textarea>
+                <button class="wish-button" type="submit">Ajouter au mur</button>
+                <p class="local-feedback" id="guestbook-feedback" aria-live="polite"></p>
+              </form>
+              <div class="guestbook-wall">
+                <h4>Les mots de ce navigateur</h4>
+                <ul class="guestbook-list" id="guestbook-list" aria-live="polite"></ul>
+                <button class="local-clear" id="clear-guestbook" type="button" hidden>Effacer mes mots sur cet appareil</button>
+              </div>
+              <div class="voice-box">
+                <h4>Enregistre un petit message vocal</h4>
+                <p>Jusqu’à 30 secondes. Il sera sauvegardé localement sur cet appareil, jamais téléversé.</p>
+                <div class="voice-controls">
+                  <button class="copy-button" id="record-voice" type="button">Enregistrer mon message</button>
+                  <button class="copy-button" id="stop-voice" type="button" disabled hidden>Arrêter et garder</button>
+                </div>
+                <p class="local-feedback" id="voice-feedback" aria-live="polite"></p>
+                <ul class="voice-list" id="voice-list" aria-live="polite"></ul>
+              </div>
+            </section>
+            <button class="share-button" id="share-page" type="button">Partager cette page</button>
+            <p class="toast" id="feedback" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-line">
+        <span>18 ans pour célébrer Ariane <span class="footer-heart" aria-label="amour">♥</span></span>
+        <a href="#accueil">Revenir en haut ↑</a>
+      </div>
+    </footer>
+
+    <script>
+      const feedback = document.querySelector("#feedback");
+      const progressBar = document.querySelector("#reading-progress-bar");
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const birthdayMusic = document.querySelector("#birthday-music");
+      const musicButton = document.querySelector("#toggle-music");
+      const musicFeedback = document.querySelector("#music-feedback");
+
+      function showFeedback(message) {
+        feedback.textContent = message;
+        window.setTimeout(() => {
+          if (feedback.textContent === message) feedback.textContent = "";
+        }, 3200);
+      }
+
+      function registerLocalVisit() {
+        const label = document.querySelector("#local-visit-count");
+        try {
+          let count = Number(localStorage.getItem("ariane-local-visits"));
+          if (!Number.isSafeInteger(count) || count < 0) count = 0;
+          if (sessionStorage.getItem("ariane-counted-this-session") !== "true") {
+            count += 1;
+            localStorage.setItem("ariane-local-visits", String(count));
+            sessionStorage.setItem("ariane-counted-this-session", "true");
+          }
+          label.textContent = `Visite ${count} · sur cet appareil`;
+        } catch (error) {
+          console.error("Impossible de lire le compteur local :", error);
+          label.textContent = "Compteur local indisponible";
+        }
+      }
+
+      registerLocalVisit();
+
+      function celebrate() {
+        const canvas = document.querySelector("#confetti");
+        const context = canvas.getContext("2d");
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        const colors = ["#e8c28c", "#d78c86", "#f7f1e9", "#b88266", "#f1d5aa"];
+        const particles = Array.from({ length: 110 }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: window.innerHeight * .54 + Math.random() * 100,
+          vx: (Math.random() - .5) * 7,
+          vy: -Math.random() * 9 - 3,
+          size: Math.random() * 7 + 3,
+          rotation: Math.random() * Math.PI,
+          spin: (Math.random() - .5) * .2,
+          color: colors[Math.floor(Math.random() * colors.length)],
+        }));
+        const startedAt = performance.now();
+
+        canvas.width = window.innerWidth * pixelRatio;
+        canvas.height = window.innerHeight * pixelRatio;
+        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+        function drawFrame(now) {
+          const elapsed = now - startedAt;
+          context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+          particles.forEach((particle) => {
+            particle.x += particle.vx;
+            particle.y += particle.vy;
+            particle.vy += .16;
+            particle.rotation += particle.spin;
+            context.save();
+            context.translate(particle.x, particle.y);
+            context.rotate(particle.rotation);
+            context.globalAlpha = Math.max(0, 1 - elapsed / 2800);
+            context.fillStyle = particle.color;
+            context.fillRect(-particle.size / 2, -particle.size / 2, particle.size, particle.size * .65);
+            context.restore();
+          });
+
+          if (elapsed < 2800) window.requestAnimationFrame(drawFrame);
+          else context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        }
+
+        window.requestAnimationFrame(drawFrame);
+      }
+
+      const arrivalLights = document.querySelector("#arrival-lights");
+      for (let index = 0; index < 36; index += 1) {
+        const light = document.createElement("span");
+        light.className = "arrival-light";
+        light.style.left = `${Math.random() * 100}%`;
+        light.style.top = `${Math.random() * 100}%`;
+        light.style.setProperty("--light-size", `${2 + Math.random() * 4}px`);
+        light.style.setProperty("--light-delay", `${Math.random() * -8}s`);
+        light.style.setProperty("--light-duration", `${5 + Math.random() * 6}s`);
+        light.style.setProperty("--light-drift", `${Math.round((Math.random() - .5) * 70)}px`);
+        arrivalLights.append(light);
+      }
+
+      const candleRow = document.querySelector("#candle-row");
+      for (let index = 0; index < 18; index += 1) {
+        const candle = document.createElement("span");
+        candle.className = "candle";
+        candle.innerHTML = '<span class="flame"></span>';
+        candleRow.append(candle);
+      }
+
+      async function playBirthdayMusic() {
+        try {
+          await birthdayMusic.play();
+          musicButton.setAttribute("aria-pressed", "true");
+          musicButton.textContent = "♫ Couper la musique";
+          musicFeedback.textContent = "La musique accompagne ta fête. ♡";
+        } catch (error) {
+          console.error("Impossible de démarrer la musique :", error);
+          musicFeedback.textContent = "La musique n’a pas pu démarrer. Réessaie avec le bouton musique.";
+        }
+      }
+
+      musicButton.addEventListener("click", async () => {
+        if (birthdayMusic.paused) {
+          await playBirthdayMusic();
+          return;
+        }
+
+        birthdayMusic.pause();
+        musicButton.setAttribute("aria-pressed", "false");
+        musicButton.textContent = "♫ Activer la musique";
+        musicFeedback.textContent = "Musique en pause.";
+      });
+
+      const guestbookForm = document.querySelector("#guestbook-form");
+      const guestbookList = document.querySelector("#guestbook-list");
+      const guestbookFeedback = document.querySelector("#guestbook-feedback");
+      const clearGuestbookButton = document.querySelector("#clear-guestbook");
+      const guestbookStorageKey = "ariane-birthday-local-wishes";
+
+      function formatLocalDate(value) {
+        const date = new Date(value);
+        return Number.isNaN(date.getTime())
+          ? ""
+          : date.toLocaleString("fr-FR", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+      }
+
+      function readGuestbookEntries() {
+        try {
+          const stored = localStorage.getItem(guestbookStorageKey);
+          if (!stored) return [];
+          const entries = JSON.parse(stored);
+          if (!Array.isArray(entries)) throw new TypeError("Le format du mur local est invalide.");
+          return entries.filter((entry) =>
+            entry && typeof entry.id === "string" &&
+            typeof entry.name === "string" &&
+            typeof entry.message === "string" &&
+            typeof entry.createdAt === "string");
+        } catch (error) {
+          console.error("Impossible de lire les vœux locaux :", error);
+          guestbookFeedback.textContent = "Le mur local est indisponible ou illisible dans ce navigateur.";
+          return null;
+        }
+      }
+
+      function writeGuestbookEntries(entries) {
+        try {
+          localStorage.setItem(guestbookStorageKey, JSON.stringify(entries));
+          return true;
+        } catch (error) {
+          console.error("Impossible d’enregistrer ce vœu localement :", error);
+          guestbookFeedback.textContent = "Le navigateur n’a pas pu enregistrer ce mot. Vérifie l’espace disponible.";
+          return false;
+        }
+      }
+
+      async function shareGuestbookEntry(entry) {
+        const text = `Joyeux anniversaire, Ariane !\n\n${entry.message}\n\n${entry.name ? `Avec affection,\n${entry.name}` : ""}`;
+        try {
+          if (navigator.share) {
+            await navigator.share({ title: "Un mot pour Ariane", text, url: window.location.href });
+          } else {
+            await navigator.clipboard.writeText(`${text}\n${window.location.href}`);
+            guestbookFeedback.textContent = "Le mot et le lien sont copiés pour les envoyer à Ariane.";
+          }
+        } catch (error) {
+          if (error?.name !== "AbortError") {
+            console.error("Impossible de partager ce vœu :", error);
+            guestbookFeedback.textContent = "Le partage n’a pas abouti. Réessaie ou copie le message manuellement.";
+          }
+        }
+      }
+
+      function renderGuestbook() {
+        guestbookList.replaceChildren();
+        const entries = readGuestbookEntries();
+        if (!entries) return;
+
+        clearGuestbookButton.hidden = entries.length === 0;
+        if (entries.length === 0) {
+          const empty = document.createElement("li");
+          empty.className = "local-disclosure";
+          empty.textContent = "Les premiers mots apparaîtront ici.";
+          guestbookList.append(empty);
+          return;
+        }
+
+        entries.forEach((entry) => {
+          const item = document.createElement("li");
+          item.className = "guestbook-item";
+          const name = document.createElement("strong");
+          name.textContent = entry.name || "Un proche d’Ariane";
+          const message = document.createElement("p");
+          message.textContent = entry.message;
+          const date = document.createElement("time");
+          date.dateTime = entry.createdAt;
+          date.textContent = formatLocalDate(entry.createdAt);
+          const actions = document.createElement("div");
+          actions.className = "guestbook-actions";
+          const shareButton = document.createElement("button");
+          shareButton.type = "button";
+          shareButton.textContent = "Partager ce mot";
+          shareButton.addEventListener("click", () => shareGuestbookEntry(entry));
+          const deleteButton = document.createElement("button");
+          deleteButton.type = "button";
+          deleteButton.textContent = "Supprimer";
+          deleteButton.addEventListener("click", () => {
+            const latestEntries = readGuestbookEntries();
+            if (!latestEntries) return;
+            if (writeGuestbookEntries(latestEntries.filter((candidate) => candidate.id !== entry.id))) {
+              guestbookFeedback.textContent = "Ce mot a été supprimé de cet appareil.";
+              renderGuestbook();
+            }
+          });
+          actions.append(shareButton, deleteButton);
+          item.append(name, date, message, actions);
+          guestbookList.append(item);
+        });
+      }
+
+      guestbookForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = document.querySelector("#guest-name").value.trim();
+        const message = document.querySelector("#guest-message").value.trim();
+        if (!message) {
+          document.querySelector("#guest-message").focus();
+          guestbookFeedback.textContent = "Écris un petit mot avant de l’ajouter.";
+          return;
+        }
+
+        const entries = readGuestbookEntries();
+        if (!entries) return;
+        entries.unshift({
+          id: window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+          name,
+          message,
+          createdAt: new Date().toISOString(),
+        });
+        if (!writeGuestbookEntries(entries.slice(0, 30))) return;
+        guestbookForm.reset();
+        guestbookFeedback.textContent = "Ton mot est ajouté au mur de cet appareil. Tu peux aussi le partager avec Ariane.";
+        renderGuestbook();
+      });
+
+      clearGuestbookButton.addEventListener("click", () => {
+        if (writeGuestbookEntries([])) {
+          guestbookFeedback.textContent = "Les mots ont été effacés de cet appareil.";
+          renderGuestbook();
+        }
+      });
+
+      renderGuestbook();
+
+      function openVoiceDatabase() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) {
+            reject(new Error("IndexedDB n’est pas disponible dans ce navigateur."));
+            return;
+          }
+
+          const request = window.indexedDB.open("ariane-birthday-voice-notes", 1);
+          request.onupgradeneeded = () => {
+            const database = request.result;
+            if (!database.objectStoreNames.contains("voiceNotes")) {
+              database.createObjectStore("voiceNotes", { keyPath: "id" });
+            }
+          };
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error || new Error("Impossible d’ouvrir le stockage audio local."));
+        });
+      }
+
+      async function getVoiceNotes() {
+        const database = await openVoiceDatabase();
+        return new Promise((resolve, reject) => {
+          const transaction = database.transaction("voiceNotes", "readonly");
+          const request = transaction.objectStore("voiceNotes").getAll();
+          let notes = [];
+          request.onsuccess = () => { notes = request.result; };
+          transaction.oncomplete = () => {
+            database.close();
+            resolve(notes.sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
+          };
+          transaction.onerror = () => {
+            database.close();
+            reject(transaction.error || new Error("Impossible de lire les messages vocaux."));
+          };
+          transaction.onabort = () => {
+            database.close();
+            reject(transaction.error || new Error("La lecture des messages vocaux a été interrompue."));
+          };
+        });
+      }
+
+      async function saveVoiceNote(blob) {
+        const database = await openVoiceDatabase();
+        const note = {
+          id: window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+          blob,
+          createdAt: new Date().toISOString(),
+        };
+        return new Promise((resolve, reject) => {
+          const transaction = database.transaction("voiceNotes", "readwrite");
+          const store = transaction.objectStore("voiceNotes");
+          const countRequest = store.count();
+          let limitReached = false;
+          countRequest.onsuccess = () => {
+            if (countRequest.result >= 5) {
+              limitReached = true;
+              transaction.abort();
+              return;
+            }
+            store.add(note);
+          };
+          transaction.oncomplete = () => {
+            database.close();
+            resolve(note);
+          };
+          transaction.onerror = () => {
+            database.close();
+            reject(transaction.error || new Error("Impossible d’enregistrer ce message vocal."));
+          };
+          transaction.onabort = () => {
+            database.close();
+            reject(limitReached
+              ? new Error("La limite de cinq messages vocaux est atteinte.")
+              : transaction.error || new Error("L’enregistrement vocal a été interrompu."));
+          };
+        });
+      }
+
+      async function deleteVoiceNote(id) {
+        const database = await openVoiceDatabase();
+        return new Promise((resolve, reject) => {
+          const transaction = database.transaction("voiceNotes", "readwrite");
+          transaction.objectStore("voiceNotes").delete(id);
+          transaction.oncomplete = () => {
+            database.close();
+            resolve();
+          };
+          transaction.onerror = () => {
+            database.close();
+            reject(transaction.error || new Error("Impossible de supprimer ce message vocal."));
+          };
+          transaction.onabort = () => {
+            database.close();
+            reject(transaction.error || new Error("La suppression du message vocal a été interrompue."));
+          };
+        });
+      }
+
+      const voiceList = document.querySelector("#voice-list");
+      const voiceFeedback = document.querySelector("#voice-feedback");
+      let voiceObjectUrls = [];
+
+      async function shareVoiceNote(note) {
+        const extension = note.blob.type.includes("mp4") ? "m4a" : "webm";
+        const filename = `message-pour-ariane.${extension}`;
+        try {
+          if (navigator.share && navigator.canShare && window.File) {
+            const file = new File([note.blob], filename, { type: note.blob.type || "audio/webm" });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({ title: "Un message vocal pour Ariane", files: [file] });
+              return;
+            }
+          }
+
+          const url = URL.createObjectURL(note.blob);
+          const download = document.createElement("a");
+          download.href = url;
+          download.download = filename;
+          download.click();
+          window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+          voiceFeedback.textContent = "Audio téléchargé. Tu peux le joindre à un message pour Ariane.";
+        } catch (error) {
+          if (error?.name !== "AbortError") {
+            console.error("Impossible de partager ce message vocal :", error);
+            voiceFeedback.textContent = "Le partage de l’audio a échoué. Réessaie ou télécharge-le depuis cet appareil.";
+          }
+        }
+      }
+
+      async function renderVoiceNotes() {
+        voiceObjectUrls.forEach((url) => URL.revokeObjectURL(url));
+        voiceObjectUrls = [];
+        voiceList.replaceChildren();
+
+        try {
+          const notes = await getVoiceNotes();
+          if (notes.length === 0) {
+            const empty = document.createElement("li");
+            empty.className = "local-disclosure";
+            empty.textContent = "Aucun message vocal enregistré sur cet appareil.";
+            voiceList.append(empty);
+            return;
+          }
+
+          notes.forEach((note) => {
+            const item = document.createElement("li");
+            item.className = "voice-item";
+            const date = document.createElement("time");
+            date.dateTime = note.createdAt;
+            date.textContent = formatLocalDate(note.createdAt);
+            const audio = document.createElement("audio");
+            audio.controls = true;
+            audio.preload = "none";
+            const url = URL.createObjectURL(note.blob);
+            voiceObjectUrls.push(url);
+            audio.src = url;
+            const actions = document.createElement("div");
+            actions.className = "guestbook-actions";
+            const shareButton = document.createElement("button");
+            shareButton.type = "button";
+            shareButton.textContent = "Partager cet audio";
+            shareButton.addEventListener("click", () => shareVoiceNote(note));
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.textContent = "Supprimer cet audio";
+            deleteButton.addEventListener("click", async () => {
+              try {
+                await deleteVoiceNote(note.id);
+                voiceFeedback.textContent = "Le message vocal a été supprimé de cet appareil.";
+                await renderVoiceNotes();
+              } catch (error) {
+                console.error("Impossible de supprimer ce message vocal :", error);
+                voiceFeedback.textContent = "La suppression a échoué. Réessaie.";
+              }
+            });
+            actions.append(shareButton, deleteButton);
+            item.append(date, audio, actions);
+            voiceList.append(item);
+          });
+        } catch (error) {
+          console.error("Impossible de charger les messages vocaux locaux :", error);
+          voiceFeedback.textContent = "Le stockage audio local n’est pas disponible dans ce navigateur.";
+        }
+      }
+
+      void renderVoiceNotes();
+
+      const recordVoiceButton = document.querySelector("#record-voice");
+      const stopVoiceButton = document.querySelector("#stop-voice");
+      let voiceRecorder = null;
+      let voiceStream = null;
+      let voiceChunks = [];
+      let voiceRecordingTimer = 0;
+
+      function releaseVoiceStream() {
+        if (voiceStream) voiceStream.getTracks().forEach((track) => track.stop());
+        voiceStream = null;
+      }
+
+      async function startVoiceRecording() {
+        if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+          voiceFeedback.textContent = "L’enregistrement vocal n’est pas pris en charge par ce navigateur.";
+          return;
+        }
+
+        try {
+          const existingNotes = await getVoiceNotes();
+          if (existingNotes.length >= 5) {
+            voiceFeedback.textContent = "La limite de cinq messages est atteinte. Supprime un audio avant d’enregistrer.";
+            return;
+          }
+
+          voiceStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const supportedType = typeof window.MediaRecorder.isTypeSupported === "function"
+            ? ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"]
+              .find((type) => window.MediaRecorder.isTypeSupported(type))
+            : "";
+          voiceRecorder = supportedType
+            ? new window.MediaRecorder(voiceStream, { mimeType: supportedType })
+            : new window.MediaRecorder(voiceStream);
+          voiceChunks = [];
+          const recorder = voiceRecorder;
+          recorder.addEventListener("dataavailable", (event) => {
+            if (event.data.size > 0) voiceChunks.push(event.data);
+          });
+          recorder.addEventListener("error", (event) => {
+            console.error("Erreur d’enregistrement vocal :", event.error);
+            voiceFeedback.textContent = "Une erreur est survenue pendant l’enregistrement.";
+          });
+          recorder.addEventListener("stop", async () => {
+            window.clearTimeout(voiceRecordingTimer);
+            voiceRecordingTimer = 0;
+            releaseVoiceStream();
+            stopVoiceButton.hidden = true;
+            stopVoiceButton.disabled = true;
+            recordVoiceButton.disabled = false;
+            voiceRecorder = null;
+
+            const blob = new Blob(voiceChunks, { type: recorder.mimeType || voiceChunks[0]?.type || "audio/webm" });
+            voiceChunks = [];
+            if (blob.size === 0) {
+              voiceFeedback.textContent = "Aucun son n’a été capturé. Vérifie le micro et réessaie.";
+              return;
+            }
+
+            try {
+              const latestNotes = await getVoiceNotes();
+              if (latestNotes.length >= 5) {
+                voiceFeedback.textContent = "La limite de cinq messages est atteinte. Supprime un audio avant de garder celui-ci.";
+                return;
+              }
+              await saveVoiceNote(blob);
+              voiceFeedback.textContent = "Ton message vocal est enregistré sur cet appareil.";
+              await renderVoiceNotes();
+            } catch (error) {
+              console.error("Impossible d’enregistrer ce message vocal :", error);
+              voiceFeedback.textContent = error?.message?.includes("limite de cinq")
+                ? "La limite de cinq messages est atteinte. Supprime un audio avant de garder celui-ci."
+                : "Le message n’a pas pu être sauvegardé localement. Vérifie l’espace disponible.";
+            }
+          });
+          recorder.start();
+          recordVoiceButton.disabled = true;
+          stopVoiceButton.disabled = false;
+          stopVoiceButton.hidden = false;
+          voiceFeedback.textContent = "Enregistrement en cours… Le micro s’arrêtera automatiquement après 30 secondes.";
+          voiceRecordingTimer = window.setTimeout(() => {
+            if (voiceRecorder?.state === "recording") {
+              voiceFeedback.textContent = "30 secondes atteintes ; sauvegarde du message…";
+              voiceRecorder.stop();
+            }
+          }, 30000);
+        } catch (error) {
+          console.error("Impossible de démarrer l’enregistrement vocal :", error);
+          releaseVoiceStream();
+          voiceRecorder = null;
+          recordVoiceButton.disabled = false;
+          stopVoiceButton.disabled = true;
+          stopVoiceButton.hidden = true;
+          voiceFeedback.textContent = "Accès au micro refusé ou stockage local indisponible. Vérifie les autorisations du navigateur.";
+        }
+      }
+
+      recordVoiceButton.addEventListener("click", startVoiceRecording);
+      stopVoiceButton.addEventListener("click", () => {
+        if (voiceRecorder?.state === "recording") voiceRecorder.stop();
+      });
+
+      document.querySelector("#copy-wave").addEventListener("click", async () => {
+        const waveFeedback = document.querySelector("#wave-feedback");
+        const number = document.querySelector("#wave-number").textContent.replace(/\s+/g, "");
+        if (!navigator.clipboard?.writeText) {
+          waveFeedback.textContent =
+            "Copie automatique indisponible : sélectionne le numéro affiché, puis saisis-le dans Wave.";
+          return;
+        }
+
+        try {
+          await navigator.clipboard.writeText(number);
+          waveFeedback.textContent =
+            "Numéro copié ! Ouvre Wave, choisis « Envoyer » puis colle-le pour lui offrir ton cadeau.";
+        } catch (error) {
+          console.error("Impossible de copier le numéro Wave :", error);
+          waveFeedback.textContent =
+            "Copie automatique indisponible : sélectionne le numéro affiché, puis saisis-le dans Wave.";
+        }
+      });
+
+      document.querySelector("#share-page").addEventListener("click", async () => {
+        const shareData = { title: "Joyeux 18e anniversaire, Ariane !", text: "Une petite surprise pour Touré Ariane Marie Line ✨", url: window.location.href };
+        try {
+          if (navigator.share) {
+            await navigator.share(shareData);
+          } else {
+            await navigator.clipboard.writeText(window.location.href);
+            showFeedback("Lien de la page copié, prêt à partager !");
+          }
+        } catch (error) {
+          if (error.name !== "AbortError") {
+            console.error("Impossible de partager la page :", error);
+            showFeedback("Le partage n’a pas abouti. Tu peux copier l’adresse de la page.");
+          }
+        }
+      });
+
+      let letterTapCount = 0;
+      const letterButton = document.querySelector("#open-letter");
+      const letter = document.querySelector("#letter-content");
+      const letterTapCountLabel = document.querySelector("#tap-count");
+      const letterProgress = document.querySelector(".tap-progress");
+      const letterProgressFill = document.querySelector("#tap-progress-fill");
+      const composeLetterButton = document.querySelector("#compose-letter-button");
+      const birthdayScene = document.querySelector("#bougies");
+
+      letterButton.addEventListener("click", () => {
+        if (letterTapCount >= 18) return;
+
+        letterTapCount += 1;
+        letterButton.classList.remove("is-tapped");
+        void letterButton.offsetWidth;
+        letterButton.classList.add("is-tapped");
+        letterButton.setAttribute("aria-label", `Tapote pour ouvrir la lettre, ${letterTapCount} sur 18`);
+        letterTapCountLabel.textContent = `${letterTapCount} / 18 tapotements`;
+        letterProgress.setAttribute("aria-valuenow", String(letterTapCount));
+        letterProgressFill.style.width = `${letterTapCount / 18 * 100}%`;
+
+        if (letterTapCount < 18) return;
+
+        letterButton.textContent = "La lettre est ouverte ✨";
+        letterButton.setAttribute("aria-expanded", "true");
+        letterButton.disabled = true;
+        letter.hidden = false;
+        letter.inert = false;
+        letter.setAttribute("aria-hidden", "false");
+        window.requestAnimationFrame(() => letter.classList.add("is-open"));
+        letterTapCountLabel.textContent = "18 / 18 · Joyeux anniversaire, Ariane !";
+        composeLetterButton.hidden = false;
+        birthdayScene.hidden = false;
+        if (!prefersReducedMotion.matches) celebrate();
+      });
+
+      document.querySelector("#chapter-letter-link").addEventListener("click", () => {
+        document.querySelector("#surprise").hidden = false;
+      });
+
+      const birthdayCake = document.querySelector("#birthday-cake");
+      const blowButton = document.querySelector("#blow-candles");
+      const blowMicButton = document.querySelector("#blow-with-mic");
+      const cancelBlowButton = document.querySelector("#cancel-blow-listening");
+      const blowFeedback = document.querySelector("#blow-feedback");
+      let blowStream = null;
+      let blowAudioContext = null;
+      let blowDetectionTimer = 0;
+      let blowTimeout = 0;
+      let resumeMusicAfterBlow = false;
+
+      function cleanupBlowDetection(restoreMusic = true) {
+        window.clearInterval(blowDetectionTimer);
+        window.clearTimeout(blowTimeout);
+        blowDetectionTimer = 0;
+        blowTimeout = 0;
+        if (blowStream) blowStream.getTracks().forEach((track) => track.stop());
+        blowStream = null;
+        if (blowAudioContext && blowAudioContext.state !== "closed") {
+          blowAudioContext.close().catch((error) => console.error("Impossible de fermer l’écoute du micro :", error));
+        }
+        blowAudioContext = null;
+        blowMicButton.disabled = false;
+        cancelBlowButton.hidden = true;
+        const shouldResume = resumeMusicAfterBlow;
+        resumeMusicAfterBlow = false;
+        if (shouldResume && restoreMusic && !birthdayCake.classList.contains("is-blown")) {
+          void playBirthdayMusic();
+        }
+      }
+
+      function extinguishCandles(source) {
+        if (birthdayCake.classList.contains("is-blown")) return;
+        cleanupBlowDetection();
+        birthdayCake.classList.add("is-blown");
+        blowButton.setAttribute("aria-pressed", "true");
+        blowButton.textContent = source === "microphone"
+          ? "Souffle détecté ✨"
+          : "Tu as soufflé les 18 bougies ✨";
+        blowButton.disabled = true;
+        blowMicButton.disabled = true;
+        document.querySelector(".cake-stage").setAttribute(
+          "aria-label",
+          "Un gâteau d’anniversaire avec 18 bougies éteintes",
+        );
+        document.querySelector("#birthday-response").textContent =
+          "Vœu envoyé dans l’univers. Joyeux 18e anniversaire, Ariane !";
+        blowFeedback.textContent = source === "microphone"
+          ? "Souffle détecté — les 18 bougies sont éteintes !"
+          : "Les 18 bougies sont éteintes. Ton vœu est lancé dans l’univers !";
+        document.querySelector("#cadeaux").hidden = false;
+        if (!prefersReducedMotion.matches) celebrate();
+      }
+
+      async function startBlowDetection() {
+        if (!navigator.mediaDevices?.getUserMedia || !(window.AudioContext || window.webkitAudioContext)) {
+          blowFeedback.textContent = "La détection au micro n’est pas disponible ici. Utilise « Souffler sans micro ».";
+          return;
+        }
+
+        blowMicButton.disabled = true;
+        blowFeedback.textContent = "Autorise le micro, puis souffle près de ton appareil. Aucun son n’est enregistré.";
+        try {
+          resumeMusicAfterBlow = !birthdayMusic.paused;
+          if (resumeMusicAfterBlow) {
+            birthdayMusic.pause();
+            musicButton.setAttribute("aria-pressed", "false");
+            musicButton.textContent = "♫ Activer la musique";
+            musicFeedback.textContent = "Musique en pause pour écouter ton souffle.";
+          }
+
+          blowStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          blowAudioContext = new AudioContextClass();
+          await blowAudioContext.resume();
+          const analyser = blowAudioContext.createAnalyser();
+          analyser.fftSize = 512;
+          blowAudioContext.createMediaStreamSource(blowStream).connect(analyser);
+          const samples = new Uint8Array(analyser.fftSize);
+          let consecutiveBlows = 0;
+          const startedAt = performance.now();
+          cancelBlowButton.hidden = false;
+          blowFeedback.textContent = "J’écoute… souffle franchement près du micro.";
+
+          blowDetectionTimer = window.setInterval(() => {
+            analyser.getByteTimeDomainData(samples);
+            let energy = 0;
+            for (const sample of samples) {
+              const normalized = (sample - 128) / 128;
+              energy += normalized * normalized;
+            }
+            const level = Math.sqrt(energy / samples.length);
+            consecutiveBlows = level > 0.085 ? consecutiveBlows + 1 : 0;
+            if (consecutiveBlows >= 3) {
+              const shouldResume = resumeMusicAfterBlow;
+              cleanupBlowDetection(false);
+              extinguishCandles("microphone");
+              if (shouldResume) void playBirthdayMusic();
+              return;
+            }
+            if (performance.now() - startedAt >= 15000) {
+              cleanupBlowDetection();
+              blowFeedback.textContent = "Je n’ai pas entendu le souffle. Tu peux réessayer ou utiliser le bouton sans micro.";
+            }
+          }, 80);
+
+          blowTimeout = window.setTimeout(() => {
+            if (blowDetectionTimer) {
+              cleanupBlowDetection();
+              blowFeedback.textContent = "Je n’ai pas entendu le souffle. Tu peux réessayer ou utiliser le bouton sans micro.";
+            }
+          }, 15000);
+        } catch (error) {
+          console.error("Impossible d’utiliser le micro pour détecter le souffle :", error);
+          cleanupBlowDetection();
+          blowFeedback.textContent = "Accès au micro refusé ou indisponible. Tu peux souffler sans micro.";
+        }
+      }
+
+      blowMicButton.addEventListener("click", startBlowDetection);
+      cancelBlowButton.addEventListener("click", () => {
+        cleanupBlowDetection();
+        blowFeedback.textContent = "Écoute annulée. Tu peux réessayer ou souffler sans micro.";
+      });
+      blowButton.addEventListener("click", () => extinguishCandles("manual"));
+
+      document.querySelector("#compose-letter-button").addEventListener("click", (event) => {
+        const button = event.currentTarget;
+        const isOpen = button.getAttribute("aria-expanded") === "true";
+        const composer = document.querySelector("#letter-composer");
+        button.setAttribute("aria-expanded", String(!isOpen));
+        button.firstChild.textContent = isOpen ? "Écrire une lettre pour Ariane " : "Annuler l’écriture ";
+        composer.classList.toggle("is-open", !isOpen);
+        composer.inert = isOpen;
+        composer.setAttribute("aria-hidden", String(isOpen));
+        if (!isOpen) document.querySelector("#sender-letter").focus({ preventScroll: true });
+      });
+
+      document.querySelector("#letter-composer").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const message = document.querySelector("#sender-letter").value.trim();
+        const sender = document.querySelector("#sender-name").value.trim();
+        const letterFeedback = document.querySelector("#letter-feedback");
+        if (!message) {
+          document.querySelector("#sender-letter").focus();
+          letterFeedback.textContent = "Écris quelques mots avant de partager ta lettre.";
+          return;
+        }
+
+        const shareData = {
+          title: "Une lettre pour Ariane",
+          text: `Joyeux anniversaire, Ariane Marie Line !\n\n${message}${sender ? `\n\nAvec affection,\n${sender}` : ""}`,
+          url: window.location.href,
+        };
+        try {
+          if (navigator.share) {
+            await navigator.share(shareData);
+            letterFeedback.textContent = "Ta lettre est prête à être envoyée. Merci pour cette attention !";
+          } else {
+            await navigator.clipboard.writeText(`${shareData.text}\n\n${shareData.url}`);
+            letterFeedback.textContent = "Ta lettre et le lien sont copiés : tu peux les envoyer à Ariane.";
+          }
+        } catch (error) {
+          if (error.name !== "AbortError") {
+            console.error("Impossible de partager cette lettre :", error);
+            letterFeedback.textContent = "Le partage n’a pas abouti. Réessaie ou copie ta lettre manuellement.";
+          }
+        }
+      });
+
+      document.querySelector("#wish-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const message = document.querySelector("#visitor-wish").value.trim();
+        if (!message) {
+          document.querySelector("#visitor-wish").focus();
+          document.querySelector("#wish-feedback").textContent = "Écris ou pense très fort à ton vœu avant de continuer.";
+          return;
+        }
+
+        document.querySelector("#wish-feedback").textContent = "Ton vœu est gardé précieusement ici. ✨";
+        document.querySelector("#game-gate").hidden = false;
+      });
+
+      document.querySelector("#start-game").addEventListener("click", (event) => {
+        const startButton = event.currentTarget;
+        const gamePanel = document.querySelector("#game-panel");
+        const starBoard = document.querySelector("#star-board");
+        const gameScore = document.querySelector("#game-score");
+        const gameStatus = document.querySelector("#game-status");
+        const finalSurprise = document.querySelector("#final-surprise");
+        let caughtStars = 0;
+        let moveTimer = 0;
+
+        startButton.disabled = true;
+        startButton.textContent = "La chasse commence ✨";
+        gamePanel.hidden = false;
+        starBoard.replaceChildren();
+
+        const star = document.createElement("button");
+        star.className = "game-star";
+        star.type = "button";
+        star.textContent = "✦";
+        star.setAttribute("aria-label", "Attraper l’étoile 1");
+        starBoard.append(star);
+
+        function moveStar() {
+          const maxX = Math.max(0, starBoard.clientWidth - star.offsetWidth);
+          const maxY = Math.max(0, starBoard.clientHeight - star.offsetHeight);
+          star.style.left = `${Math.round(Math.random() * maxX)}px`;
+          star.style.top = `${Math.round(Math.random() * maxY)}px`;
+        }
+
+        star.addEventListener("click", () => {
+          if (star.disabled) return;
+
+          star.disabled = true;
+          star.classList.add("is-caught");
+          caughtStars += 1;
+          gameScore.textContent = `${caughtStars} / 18 étoiles`;
+
+          if (caughtStars === 18) {
+            window.clearInterval(moveTimer);
+            star.remove();
+            gameStatus.textContent = "Tu as réuni les 18 étoiles ! La dernière surprise arrive…";
+            if (!prefersReducedMotion.matches) celebrate();
+            window.setTimeout(() => {
+              finalSurprise.hidden = false;
+              finalSurprise.scrollIntoView({
+                behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+                block: "center",
+              });
+            }, prefersReducedMotion.matches ? 0 : 650);
+            return;
+          }
+
+          gameStatus.textContent = `Bravo ! Encore ${18 - caughtStars} étoiles.`;
+          star.setAttribute("aria-label", `Attraper l’étoile ${caughtStars + 1}`);
+          window.setTimeout(() => {
+            star.classList.remove("is-caught");
+            star.disabled = false;
+            moveStar();
+          }, 240);
+        });
+
+        window.requestAnimationFrame(moveStar);
+        if (!prefersReducedMotion.matches) moveTimer = window.setInterval(moveStar, 1800);
+        gameStatus.textContent = "Touche l’étoile lorsqu’elle apparaît pour la rassembler.";
+      });
+
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+
+      const journey = document.querySelector("#journey");
+      const enterPartyButton = document.querySelector("#enter-party");
+      const momentsSection = document.querySelector("#moments");
+      const momentsTrack = document.querySelector("#moment-grid");
+      const gallerySlides = [...momentsTrack.querySelectorAll(".moment")];
+      const galleryStep = document.querySelector("#gallery-step");
+      const galleryPrevious = document.querySelector("#gallery-previous");
+      const galleryNext = document.querySelector("#gallery-next");
+      const galleryScrollCue = document.querySelector("#gallery-scroll-cue");
+      const introSection = document.querySelector("#hommage");
+      const chapterSection = document.querySelector("#chapter");
+      let currentGalleryIndex = 0;
+      let galleryTimer = 0;
+      let galleryScrollFrame = 0;
+      let scrollStoryFrame = 0;
+
+      const setGalleryIndex = (index) => {
+        currentGalleryIndex = Math.max(0, Math.min(gallerySlides.length - 1, index));
+        galleryStep.textContent = `${String(currentGalleryIndex + 1).padStart(2, "0")} / ${String(gallerySlides.length).padStart(2, "0")}`;
+        galleryPrevious.disabled = currentGalleryIndex === 0;
+        galleryNext.disabled = currentGalleryIndex === gallerySlides.length - 1;
+        gallerySlides.forEach((slide, slideIndex) => {
+          slide.classList.toggle("is-active", slideIndex === currentGalleryIndex);
+          slide.style.setProperty("--gallery-rotation", `${(slideIndex - currentGalleryIndex) * -7}deg`);
+        });
+      };
+
+      const getGalleryPadding = () => {
+        const style = getComputedStyle(momentsTrack);
+        const padding = Number.parseFloat(style.scrollPaddingLeft);
+        return Number.isFinite(padding) ? padding : 0;
+      };
+
+      const updateGalleryIndex = () => {
+        galleryScrollFrame = 0;
+        const trackLeft = momentsTrack.getBoundingClientRect().left + getGalleryPadding();
+        let closestIndex = 0;
+        let closestDistance = Infinity;
+        gallerySlides.forEach((slide, index) => {
+          const distance = Math.abs(slide.getBoundingClientRect().left - trackLeft);
+          if (distance < closestDistance) {
+            closestDistance = distance;
+            closestIndex = index;
+          }
+        });
+        setGalleryIndex(closestIndex);
+      };
+
+      const scheduleGalleryUpdate = () => {
+        if (!galleryScrollFrame) galleryScrollFrame = window.requestAnimationFrame(updateGalleryIndex);
+      };
+
+      const scrollToGalleryIndex = (index) => {
+        const targetIndex = Math.max(0, Math.min(gallerySlides.length - 1, index));
+        const trackLeft = momentsTrack.getBoundingClientRect().left;
+        const slideLeft = gallerySlides[targetIndex].getBoundingClientRect().left;
+        const maximumScroll = momentsTrack.scrollWidth - momentsTrack.clientWidth;
+        const targetLeft = momentsTrack.scrollLeft + slideLeft - trackLeft - getGalleryPadding();
+        momentsTrack.scrollTo({
+          left: Math.max(0, Math.min(maximumScroll, targetLeft)),
+          behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+        });
+        setGalleryIndex(targetIndex);
+      };
+
+      const finishSlideshow = () => {
+        window.clearInterval(galleryTimer);
+        galleryTimer = 0;
+        galleryScrollCue.hidden = false;
+        introSection.hidden = false;
+        chapterSection.hidden = false;
+      };
+
+      const startSlideshow = () => {
+        window.clearInterval(galleryTimer);
+        momentsTrack.scrollTo({ left: 0, behavior: "instant" });
+        setGalleryIndex(0);
+        if (prefersReducedMotion.matches) {
+          finishSlideshow();
+          return;
+        }
+
+        galleryTimer = window.setInterval(() => {
+          if (currentGalleryIndex >= gallerySlides.length - 1) {
+            finishSlideshow();
+            return;
+          }
+          scrollToGalleryIndex(currentGalleryIndex + 1);
+        }, 2600);
+      };
+
+      enterPartyButton.addEventListener("click", () => {
+        journey.hidden = false;
+        enterPartyButton.disabled = true;
+        enterPartyButton.textContent = "La fête commence ✨";
+        void playBirthdayMusic();
+        startSlideshow();
+        window.requestAnimationFrame(() => {
+          momentsSection.scrollIntoView({
+            behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+            block: "start",
+          });
+        });
+      });
+
+      galleryPrevious.addEventListener("click", () => scrollToGalleryIndex(currentGalleryIndex - 1));
+      galleryNext.addEventListener("click", () => scrollToGalleryIndex(currentGalleryIndex + 1));
+      momentsTrack.addEventListener("scroll", scheduleGalleryUpdate, { passive: true });
+      const updateScrollStory = () => {
+        scrollStoryFrame = 0;
+        const pageTravel = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.transform = `scaleX(${pageTravel > 0 ? window.scrollY / pageTravel : 0})`;
+        if (prefersReducedMotion.matches) return;
+
+        const heroProgress = Math.min(1, Math.max(0, window.scrollY / Math.max(1, document.querySelector(".hero").offsetHeight)));
+        document.querySelector(".hero-video").style.setProperty("--hero-parallax", `${-heroProgress * 38}px`);
+        const chapterDistance = chapterSection.getBoundingClientRect().top - window.innerHeight / 2;
+        const chapterShift = Math.max(-28, Math.min(28, chapterDistance * -.035));
+        chapterSection.style.setProperty("--chapter-parallax", `${chapterShift}px`);
+      };
+
+      window.addEventListener("scroll", () => {
+        if (!scrollStoryFrame) scrollStoryFrame = window.requestAnimationFrame(updateScrollStory);
+      }, { passive: true });
+      window.addEventListener("resize", scheduleGalleryUpdate);
+
+      if (window.matchMedia("(pointer: fine)").matches && !prefersReducedMotion.matches) {
+        const hero = document.querySelector(".hero");
+        const heroObject = document.querySelector(".hero-3d");
+        hero.addEventListener("pointermove", (event) => {
+          const bounds = hero.getBoundingClientRect();
+          const x = (event.clientX - bounds.left) / bounds.width - .5;
+          const y = (event.clientY - bounds.top) / bounds.height - .5;
+          heroObject.style.setProperty("--hero-tilt-x", `${-y * 9}deg`);
+          heroObject.style.setProperty("--hero-tilt-y", `${x * 11}deg`);
+        });
+        hero.addEventListener("pointerleave", () => {
+          heroObject.style.setProperty("--hero-tilt-x", "0deg");
+          heroObject.style.setProperty("--hero-tilt-y", "0deg");
+        });
+
+        const chapterObject = document.querySelector(".chapter-object");
+        chapterSection.addEventListener("pointermove", (event) => {
+          const bounds = chapterObject.getBoundingClientRect();
+          const x = (event.clientX - bounds.left) / bounds.width - .5;
+          const y = (event.clientY - bounds.top) / bounds.height - .5;
+          chapterObject.style.setProperty("--chapter-tilt-x", `${-y * 8}deg`);
+          chapterObject.style.setProperty("--chapter-tilt-y", `${x * 10}deg`);
+        });
+        chapterSection.addEventListener("pointerleave", () => {
+          chapterObject.style.setProperty("--chapter-tilt-x", "0deg");
+          chapterObject.style.setProperty("--chapter-tilt-y", "0deg");
+        });
+      }
+
+      const videoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+          if (entry.isIntersecting) {
+            if (!video.src) video.src = video.dataset.src;
+            video.play().catch((error) => {
+              if (!["NotAllowedError", "AbortError"].includes(error.name)) {
+                console.error("Impossible de lire la vidéo :", error);
+              }
+            });
+          } else {
+            video.pause();
+          }
+        });
+      }, { rootMargin: "160px 0px" });
+
+      document.querySelectorAll(".lazy-video").forEach((video) => videoObserver.observe(video));
+    </script>
+  </body>
+</html>
